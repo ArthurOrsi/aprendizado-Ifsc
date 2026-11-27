@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Casa do Fogo — cozinha brasileira feita com ingredientes frescos, brasa e carinho.">
+    <title>Casa do Fogo | Cozinha brasileira</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+    <!-- Fontes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --terracota: #c45b3d;
+            --terracota-escuro: #9f432d;
+            --verde: #34483b;
+            --creme: #f8f4ec;
+            --creme-escuro: #eee7da;
+            --texto: #292a24;
+            --cinza: #77766e;
+            --branco: #fff;
+        }
+
+        * { box-sizing: border-box; }
+        html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+        body {
+            margin: 0;
+            font-family: 'DM Sans', sans-serif;
+            background: var(--creme);
+            color: var(--texto);
+        }
+        a { text-decoration: none; }
+        section { padding: 95px 0; }
+        .titulo-fonte { font-family: 'Playfair Display', serif; }
+
+        /* MENU */
+        .navbar {
+            background: rgba(36, 43, 35, .97);
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,.08);
+        }
+        .navbar-brand {
+            color: white !important;
+            font-family: 'Playfair Display', serif;
+            font-size: 25px;
+            font-weight: 800;
+            letter-spacing: -.7px;
+        }
+        .navbar-brand span { color: #e9a17f; }
+        .marca-icone { color: #e9a17f; margin-right: 7px; }
+        .nav-link {
+            color: #e6e1d8 !important;
+            font-size: 13px;
+            font-weight: 600;
+            margin: 0 7px;
+            transition: .25s;
+        }
+        .nav-link:hover { color: #e9a17f !important; }
+        .navbar-toggler { border-color: rgba(255,255,255,.3); }
+        .navbar-toggler:focus { box-shadow: 0 0 0 .2rem rgba(233,161,127,.2); }
+
+        /* BOTÕES */
+        .btn-fogo {
+            background: var(--terracota);
+            color: white;
+            border: 1px solid var(--terracota);
+            border-radius: 8px;
+            padding: 13px 21px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+        .btn-fogo:hover { background: var(--terracota-escuro); border-color: var(--terracota-escuro); color: white; transform: translateY(-2px); }
+        .btn-contorno {
+            color: white;
+            border: 1px solid rgba(255,255,255,.55);
+            border-radius: 8px;
+            padding: 13px 21px;
+            font-size: 13px;
+            font-weight: 700;
+            transition: .25s;
+        }
+        .btn-contorno:hover { color: white; border-color: #e9a17f; background: rgba(255,255,255,.08); }
+
+        /* INÍCIO */
+        .inicio {
+            min-height: 690px;
+            display: flex;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            color: white;
+            background:
+                linear-gradient(90deg, rgba(22,29,23,.92) 0%, rgba(22,29,23,.78) 48%, rgba(22,29,23,.25) 100%),
+                url('https://images.unsplash.com/photo-1558030006-450675393462?auto=format&fit=crop&w=2000&q=85') center/cover;
+        }
+        .inicio-conteudo { padding: 110px 0 100px; }
+        .etiqueta {
+            display: inline-flex;
+            align-items: center;
+            gap: 9px;
+            border: 1px solid rgba(233,161,127,.45);
+            background: rgba(196,91,61,.16);
+            color: #f1b294;
+            border-radius: 50px;
+            padding: 9px 15px;
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 1.4px;
+            text-transform: uppercase;
+        }
+        .inicio h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(47px, 6.2vw, 78px);
+            line-height: 1.05;
+            letter-spacing: -2px;
+            margin: 25px 0 20px;
+            max-width: 720px;
+        }
+        .inicio h1 span { color: #e9a17f; }
+        .inicio p { color: #e0ded7; line-height: 1.9; max-width: 510px; font-size: 15px; }
+        .destaque-hero {
+            max-width: 335px;
+            margin-left: auto;
+            margin-top: 100px;
+            padding: 22px;
+            border-radius: 15px;
+            background: rgba(248,244,236,.96);
+            color: var(--texto);
+            box-shadow: 0 25px 65px rgba(0,0,0,.25);
+        }
+        .destaque-hero img { width: 100%; height: 165px; object-fit: cover; border-radius: 10px; }
+        .destaque-hero small { color: var(--terracota); font-weight: 800; letter-spacing: 1px; text-transform: uppercase; }
+        .destaque-hero h3 { font-family: 'Playfair Display', serif; font-size: 23px; margin: 10px 0 6px; }
+        .destaque-hero p { color: var(--cinza); font-size: 12px; line-height: 1.6; margin-bottom: 12px; }
+        .preco { color: var(--terracota); font-size: 19px; font-weight: 800; }
+
+        /* TÍTULOS */
+        .subtitulo {
+            color: var(--terracota);
+            font-size: 11px;
+            font-weight: 800;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 12px;
+        }
+        .titulo {
+            font-family: 'Playfair Display', serif;
+            color: #26352b;
+            font-size: clamp(31px, 4vw, 47px);
+            font-weight: 700;
+            line-height: 1.15;
+        }
+        .descricao { color: var(--cinza); font-size: 14px; line-height: 1.9; }
+
+        /* SOBRE */
+        .sobre-imagem { position: relative; padding: 0 25px 25px 0; }
+        .sobre-imagem img { width: 100%; height: 465px; object-fit: cover; border-radius: 15px; }
+        .sobre-selo {
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            background: var(--verde);
+            color: white;
+            border-radius: 12px;
+            padding: 22px 25px;
+            text-align: center;
+            box-shadow: 0 12px 35px rgba(0,0,0,.15);
+        }
+        .sobre-selo strong { display: block; font-family: 'Playfair Display', serif; font-size: 29px; }
+        .sobre-selo small { font-size: 10px; letter-spacing: 1px; text-transform: uppercase; }
+        .sobre-lista { display: flex; gap: 13px; margin-top: 23px; }
+        .sobre-lista i { color: var(--terracota); font-size: 22px; }
+        .sobre-lista strong { font-size: 13px; display: block; }
+        .sobre-lista small { color: var(--cinza); font-size: 12px; }
+
+        /* CARDÁPIO */
+        .cardapio-secao { background: #f0eadf; }
+        .prato-card {
+            height: 100%;
+            background: white;
+            border: 1px solid #e9e1d4;
+            border-radius: 15px;
+            overflow: hidden;
+            transition: .3s;
+        }
+        .prato-card:hover { transform: translateY(-7px); box-shadow: 0 18px 38px rgba(49,45,34,.1); }
+        .prato-card img { width: 100%; height: 220px; object-fit: cover; }
+        .prato-conteudo { padding: 22px; }
+        .prato-categoria { color: var(--terracota); font-size: 10px; font-weight: 800; letter-spacing: 1.3px; text-transform: uppercase; }
+        .prato-conteudo h3 { font-family: 'Playfair Display', serif; font-size: 21px; margin: 8px 0; }
+        .prato-conteudo p { color: var(--cinza); font-size: 12px; line-height: 1.7; min-height: 42px; }
+        .prato-rodape { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid #f0ece5; padding-top: 13px; }
+        .prato-rodape strong { color: var(--terracota); font-size: 17px; }
+        .prato-rodape span { color: #8b897f; font-size: 11px; }
+        .tag-popular { display: inline-block; background: #f8e6dc; color: #a64a31; border-radius: 50px; padding: 5px 9px; font-size: 9px; font-weight: 800; text-transform: uppercase; }
+
+        /* EXPERIÊNCIA */
+        .experiencia {
+            background: linear-gradient(rgba(31,43,34,.9), rgba(31,43,34,.9)),
+                url('https://images.unsplash.com/photo-1414235077428-338989a2e8c0?auto=format&fit=crop&w=1800&q=85') center/cover fixed;
+            color: white;
+            text-align: center;
+        }
+        .experiencia .titulo { color: white; }
+        .experiencia .descricao { color: #d4d6ce; max-width: 650px; margin: 0 auto; }
+        .experiencia-item { padding: 25px 15px; }
+        .experiencia-item i { color: #e9a17f; font-size: 32px; }
+        .experiencia-item h4 { font-family: 'Playfair Display', serif; font-size: 20px; margin: 15px 0 8px; }
+        .experiencia-item p { color: #d4d6ce; font-size: 12px; line-height: 1.8; margin: 0; }
+
+        /* RESERVAS */
+        .reserva-painel {
+            background: white;
+            border: 1px solid #e9e1d4;
+            border-radius: 17px;
+            padding: 35px;
+            box-shadow: 0 18px 45px rgba(53,45,32,.06);
+        }
+        .form-label { color: #3b4038; font-size: 12px; font-weight: 700; margin-bottom: 7px; }
+        .form-control, .form-select {
+            min-height: 47px;
+            border: 1px solid #e2ddd3;
+            border-radius: 8px;
+            font-size: 13px;
+            padding: 11px 13px;
+        }
+        .form-control:focus, .form-select:focus { border-color: var(--terracota); box-shadow: 0 0 0 3px rgba(196,91,61,.12); }
+        .reserva-info { height: 100%; padding: 33px; color: white; background: var(--verde); border-radius: 17px; }
+        .reserva-info h3 { font-family: 'Playfair Display', serif; font-size: 30px; }
+        .reserva-info p { color: #d4ddd5; font-size: 13px; line-height: 1.8; }
+        .contato-linha { display: flex; gap: 13px; align-items: flex-start; margin-top: 23px; }
+        .contato-linha i { color: #e9a17f; font-size: 19px; }
+        .contato-linha strong { display: block; font-size: 12px; }
+        .contato-linha small { color: #d4ddd5; font-size: 11px; }
+        .aviso-form { display: none; margin-top: 15px; padding: 12px; background: #edf6ed; color: #315a38; border-radius: 8px; font-size: 12px; }
+
+        /* RODAPÉ */
+        footer { background: #202b23; color: #c4c9c1; padding: 48px 0 22px; }
+        footer .marca-rodape { color: white; font-family: 'Playfair Display', serif; font-size: 25px; font-weight: 800; }
+        footer .marca-rodape span { color: #e9a17f; }
+        footer p, footer a { color: #adb6ac; font-size: 12px; line-height: 1.8; }
+        footer a:hover { color: #e9a17f; }
+        .footer-titulo { color: white; font-size: 12px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 15px; }
+        .footer-social a { display: inline-flex; width: 35px; height: 35px; align-items: center; justify-content: center; border: 1px solid #536054; border-radius: 50%; margin-right: 7px; font-size: 15px; }
+        .copyright { border-top: 1px solid #3a463d; margin-top: 30px; padding-top: 19px; color: #849087; font-size: 10px; }
+
+        /* ANIMAÇÃO E RESPONSIVIDADE */
+        .revelar { animation: aparecer .8s ease both; }
+        @keyframes aparecer { from { opacity: 0; transform: translateY(22px); } to { opacity: 1; transform: translateY(0); } }
+        @media (max-width: 991px) {
+            .inicio { background-position: 60% center; }
+            .destaque-hero { margin: 45px auto 0; }
+            .sobre-imagem { margin-bottom: 25px; }
+        }
+        @media (max-width: 767px) {
+            section { padding: 68px 0; }
+            .inicio { text-align: center; min-height: auto; background-position: 58% center; }
+            .inicio-conteudo { padding: 85px 0 75px; }
+            .inicio h1 { letter-spacing: -1px; }
+            .inicio p { margin-left: auto; margin-right: auto; }
+            .inicio-botoes { justify-content: center; }
+            .sobre-imagem img { height: 350px; }
+            .reserva-painel, .reserva-info { padding: 24px; }
+            .experiencia { background-attachment: scroll; }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            html { scroll-behavior: auto; }
+            *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- MENU PRINCIPAL -->
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+        <div class="container">
+            <a class="navbar-brand" href="#inicio"><i class="bi bi-fire marca-icone"></i>Casa do <span>Fogo.</span></a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menuPrincipal" aria-controls="menuPrincipal" aria-expanded="false" aria-label="Abrir menu">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="menuPrincipal">
+                <ul class="navbar-nav ms-auto align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="#inicio">Início</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#sobre">Nossa história</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#cardapio">Cardápio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#experiencia">O ambiente</a></li>
+                    <li class="nav-item ms-lg-3 mt-2 mt-lg-0"><a class="btn btn-fogo btn-sm" href="#reservas">Reservar uma mesa <i class="bi bi-arrow-up-right ms-1"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- DESTAQUE -->
+    <header class="inicio" id="inicio">
+        <div class="container inicio-conteudo">
+            <div class="row align-items-center">
+                <div class="col-lg-7 revelar">
+                    <div class="etiqueta"><i class="bi bi-star-fill"></i> Cozinha brasileira de verdade</div>
+                    <h1>O sabor da brasa.<br><span>O prazer de estar junto.</span></h1>
+                    <p>Receitas cheias de personalidade, ingredientes frescos e aquele cuidado que transforma uma refeição em um momento especial.</p>
+                    <div class="d-flex gap-3 flex-wrap mt-4 inicio-botoes">
+                        <a href="#cardapio" class="btn btn-fogo">Explorar o cardápio <i class="bi bi-arrow-right ms-2"></i></a>
+                        <a href="#sobre" class="btn btn-contorno">Conheça a Casa</a>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="destaque-hero">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=800&q=85" alt="Costela assada servida com acompanhamentos">
+                        <small><i class="bi bi-fire me-1"></i> Especial da casa</small>
+                        <h3>Costela 12 horas</h3>
+                        <p>Assada lentamente na brasa, com purê rústico e farofa crocante.</p>
+                        <div class="d-flex justify-content-between align-items-center"><span class="preco">R$ 78,00</span><span class="tag-popular">Mais pedido</span></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- NOSSA HISTÓRIA -->
+    <section id="sobre">
+        <div class="container">
+            <div class="row align-items-center g-5">
+                <div class="col-lg-6">
+                    <div class="sobre-imagem">
+                        <img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=1100&q=85" alt="Ambiente acolhedor de restaurante">
+                        <div class="sobre-selo"><strong>Desde 2018</strong><small>Recebendo de coração</small></div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="subtitulo">Um pouco da nossa história</div>
+                    <h2 class="titulo mb-4">Mais do que servir comida, queremos criar boas lembranças.</h2>
+                    <p class="descricao">A Casa do Fogo nasceu da vontade de reunir pessoas em volta da mesa. Aqui, valorizamos a cozinha brasileira, os ingredientes da estação e o preparo feito sem pressa.</p>
+                    <p class="descricao">Nossa cozinha mistura receitas afetivas com um toque contemporâneo. Da primeira entrada à sobremesa, cada detalhe é pensado para fazer você se sentir em casa.</p>
+                    <div class="row mt-4">
+                        <div class="col-sm-6">
+                            <div class="sobre-lista"><i class="bi bi-basket2"></i><div><strong>Ingredientes frescos</strong><small>Escolhidos com cuidado todos os dias.</small></div></div>
+                        </div>
+                        <div class="col-sm-6">
+                            <div class="sobre-lista"><i class="bi bi-heart"></i><div><strong>Feito com carinho</strong><small>Comida boa, sem complicação.</small></div></div>
+                        </div>
+                    </div>
+                    <a href="#reservas" class="btn btn-fogo mt-4">Venha nos conhecer <i class="bi bi-arrow-right ms-2"></i></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CARDÁPIO -->
+    <section class="cardapio-secao" id="cardapio">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="subtitulo">Escolhas da nossa cozinha</div>
+                <h2 class="titulo">Um cardápio para abrir o apetite.</h2>
+                <p class="descricao mt-3">Pratos preparados na hora, com ingredientes selecionados e muito sabor.</p>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-6 col-lg-4">
+                    <article class="prato-card">
+                        <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=900&q=85" alt="Costela assada com acompanhamentos">
+                        <div class="prato-conteudo"><span class="prato-categoria">Da brasa</span><h3>Costela 12 horas</h3><p>Costela bovina de preparo lento, purê de batata e farofa da casa.</p><div class="prato-rodape"><strong>R$ 78,00</strong><span><i class="bi bi-people me-1"></i>Individual</span></div></div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="prato-card">
+                        <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?auto=format&fit=crop&w=900&q=85" alt="Pizza artesanal com ingredientes frescos">
+                        <div class="prato-conteudo"><span class="prato-categoria">Favorito da casa</span><h3>Parmegiana da Casa</h3><p>Filé empanado, molho de tomate artesanal, queijo gratinado e arroz cremoso.</p><div class="prato-rodape"><strong>R$ 59,00</strong><span><i class="bi bi-heart me-1"></i>Queridinho</span></div></div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="prato-card">
+                        <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=900&q=85" alt="Massa italiana servida no prato">
+                        <div class="prato-conteudo"><span class="prato-categoria">Massas</span><h3>Fettuccine Cremoso</h3><p>Massa fresca ao molho de parmesão, cogumelos salteados e ervas.</p><div class="prato-rodape"><strong>R$ 54,00</strong><span><i class="bi bi-stars me-1"></i>Artesanal</span></div></div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="prato-card">
+                        <img src="https://images.unsplash.com/photo-1555939594-58d7cb561ad1?auto=format&fit=crop&w=900&q=85" alt="Hambúrguer artesanal">
+                        <div class="prato-conteudo"><span class="prato-categoria">Lanches</span><h3>Brasa Burger</h3><p>Blend da casa, queijo, cebola caramelizada e maionese artesanal.</p><div class="prato-rodape"><strong>R$ 39,00</strong><span><i class="bi bi-fire me-1"></i>Na brasa</span></div></div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="prato-card">
+                        <img src="https://images.unsplash.com/photo-1567206563064-6f60f40a2b57?auto=format&fit=crop&w=900&q=85" alt="Sobremesa de chocolate">
+                        <div class="prato-conteudo"><span class="prato-categoria">Sobremesas</span><h3>Fondant de Chocolate</h3><p>Bolo quente com interior cremoso, servido com sorvete de baunilha.</p><div class="prato-rodape"><strong>R$ 26,00</strong><span><i class="bi bi-cake2 me-1"></i>Feito na casa</span></div></div>
+                    </article>
+                </div>
+                <div class="col-md-6 col-lg-4">
+                    <article class="prato-card">
+                        <img src="https://images.unsplash.com/photo-1513558161293-cdaf765edfd47?auto=format&fit=crop&w=900&q=85" alt="Bebida refrescante com frutas">
+                        <div class="prato-conteudo"><span class="prato-categoria">Bebidas</span><h3>Soda de Frutas</h3><p>Água com gás, frutas frescas, limão e xarope artesanal da estação.</p><div class="prato-rodape"><strong>R$ 16,00</strong><span><i class="bi bi-cup-straw me-1"></i>Sem álcool</span></div></div>
+                    </article>
+                </div>
+            </div>
+            <div class="text-center mt-5"><a href="#reservas" class="btn btn-fogo">Quero experimentar <i class="bi bi-arrow-right ms-2"></i></a></div>
+        </div>
+    </section>
+
+    <!-- EXPERIÊNCIA -->
+    <section class="experiencia" id="experiencia">
+        <div class="container">
+            <div class="subtitulo" style="color:#e9a17f;">A experiência Casa do Fogo</div>
+            <h2 class="titulo">Um lugar para aproveitar sem pressa.</h2>
+            <p class="descricao mt-3">Seja em um almoço especial, um encontro entre amigos ou um jantar a dois, preparamos o ambiente para você aproveitar cada momento.</p>
+            <div class="row mt-5 g-4">
+                <div class="col-md-4"><div class="experiencia-item"><i class="bi bi-fire"></i><h4>Sabores na brasa</h4><p>O aroma e o sabor do preparo artesanal fazem parte da nossa identidade.</p></div></div>
+                <div class="col-md-4"><div class="experiencia-item"><i class="bi bi-music-note-beamed"></i><h4>Clima acolhedor</h4><p>Uma combinação de boa música, iluminação agradável e atendimento próximo.</p></div></div>
+                <div class="col-md-4"><div class="experiencia-item"><i class="bi bi-people"></i><h4>Momentos juntos</h4><p>Mesas para encontros, comemorações e histórias que merecem ser celebradas.</p></div></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RESERVAS E CONTATO -->
+    <section id="reservas">
+        <div class="container">
+            <div class="text-center mb-5">
+                <div class="subtitulo">Sua mesa está esperando</div>
+                <h2 class="titulo">Faça sua reserva.</h2>
+                <p class="descricao mt-3">Preencha os dados e envie sua solicitação para nossa equipe.</p>
+            </div>
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-7">
+                    <div class="reserva-painel h-100">
+                        <form id="formReserva">
+                            <div class="row g-3">
+                                <div class="col-md-6"><label class="form-label" for="nome">Seu nome</label><input class="form-control" type="text" id="nome" placeholder="Como podemos chamar você?" required></div>
+                                <div class="col-md-6"><label class="form-label" for="telefone">WhatsApp</label><input class="form-control" type="tel" id="telefone" placeholder="(00) 00000-0000" required></div>
+                                <div class="col-md-6"><label class="form-label" for="data">Data da reserva</label><input class="form-control" type="date" id="data" required></div>
+                                <div class="col-md-3"><label class="form-label" for="horario">Horário</label><select class="form-select" id="horario" required><option value="">Selecione</option><option>11:30</option><option>12:00</option><option>12:30</option><option>19:00</option><option>19:30</option><option>20:00</option><option>20:30</option><option>21:00</option></select></div>
+                                <div class="col-md-3"><label class="form-label" for="pessoas">Pessoas</label><select class="form-select" id="pessoas" required><option value="">Nº</option><option>1 pessoa</option><option>2 pessoas</option><option>3 pessoas</option><option>4 pessoas</option><option>5 pessoas</option><option>6 pessoas</option><option>7 ou mais</option></select></div>
+                                <div class="col-12"><label class="form-label" for="observacoes">Alguma observação?</label><textarea class="form-control" id="observacoes" rows="3" placeholder="Aniversário, preferência de mesa ou outra informação..."></textarea></div>
+                                <div class="col-12 mt-4"><button class="btn btn-fogo w-100" type="submit">Solicitar reserva <i class="bi bi-whatsapp ms-2"></i></button><div class="aviso-form" id="avisoReserva" role="status">Sua solicitação foi preparada. Confira a mensagem no WhatsApp antes de enviar.</div></div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="reserva-info">
+                        <div class="subtitulo" style="color:#e9a17f;">Venha nos visitar</div>
+                        <h3>Vai ser um prazer receber você.</h3>
+                        <p class="mt-3">Estamos em um cantinho especial de Biguaçu, prontos para receber você com comida boa e atendimento de casa.</p>
+                        <div class="contato-linha"><i class="bi bi-geo-alt"></i><div><strong>Endereço</strong><small>Rua das Oliveiras, 128 — Centro<br>Biguaçu / SC</small></div></div>
+                        <div class="contato-linha"><i class="bi bi-clock"></i><div><strong>Horários</strong><small>Terça a domingo<br>11h30 às 14h30 e 19h às 23h</small></div></div>
+                        <div class="contato-linha"><i class="bi bi-telephone"></i><div><strong>Telefone</strong><small>(48) 99999-9999</small></div></div>
+                        <div class="contato-linha"><i class="bi bi-instagram"></i><div><strong>Instagram</strong><small>@casadofogo.restaurante</small></div></div>
+                        <a href="#inicio" class="btn btn-contorno mt-4">Voltar ao início <i class="bi bi-arrow-up ms-2"></i></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- RODAPÉ -->
+    <footer>
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-5">
+                    <div class="marca-rodape"><i class="bi bi-fire me-1" style="color:#e9a17f"></i>Casa do <span>Fogo.</span></div>
+                    <p class="mt-3">Cozinha brasileira, fogo aceso e mesa cheia. Feito para compartilhar bons momentos.</p>
+                    <div class="footer-social mt-3"><a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a><a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a><a href="#reservas" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a></div>
+                </div>
+                <div class="col-6 col-lg-3">
+                    <div class="footer-titulo">Navegação</div>
+                    <p><a href="#sobre">Nossa história</a><br><a href="#cardapio">Cardápio</a><br><a href="#experiencia">O ambiente</a><br><a href="#reservas">Reservas</a></p>
+                </div>
+                <div class="col-6 col-lg-4">
+                    <div class="footer-titulo">Funcionamento</div>
+                    <p>Terça a domingo<br>Almoço: 11h30 às 14h30<br>Jantar: 19h às 23h<br><span style="color:#e9a17f">Segunda-feira: fechado</span></p>
+                </div>
+            </div>
+            <div class="copyright d-flex flex-column flex-md-row justify-content-between gap-2"><span>© 2026 Casa do Fogo. Todos os direitos reservados.</span><span>Site demonstrativo criado com HTML, CSS e Bootstrap 5.</span></div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // Impede selecionar datas anteriores ao dia atual.
+        const campoData = document.getElementById('data');
+        const hoje = new Date();
+        const ano = hoje.getFullYear();
+        const mes = String(hoje.getMonth() + 1).padStart(2, '0');
+        const dia = String(hoje.getDate()).padStart(2, '0');
+        campoData.min = `${ano}-${mes}-${dia}`;
+
+        // Formulário demonstrativo: monta a mensagem e abre o WhatsApp.
+        document.getElementById('formReserva').addEventListener('submit', function (evento) {
+            evento.preventDefault();
+
+            const nome = document.getElementById('nome').value.trim();
+            const telefone = document.getElementById('telefone').value.trim();
+            const data = document.getElementById('data').value;
+            const horario = document.getElementById('horario').value;
+            const pessoas = document.getElementById('pessoas').value;
+            const observacoes = document.getElementById('observacoes').value.trim();
+
+            const dataFormatada = new Date(`${data}T12:00:00`).toLocaleDateString('pt-BR');
+            const mensagem = `Olá! Gostaria de solicitar uma reserva na Casa do Fogo.\n\nNome: ${nome}\nWhatsApp: ${telefone}\nData: ${dataFormatada}\nHorário: ${horario}\nPessoas: ${pessoas}\nObservações: ${observacoes || 'Nenhuma'}`;
+
+            // TROQUE pelo WhatsApp real do restaurante, com DDI e DDD. Exemplo: 5548991234567.
+            const whatsappRestaurante = '5548999999999';
+            const link = `https://wa.me/${whatsappRestaurante}?text=${encodeURIComponent(mensagem)}`;
+            document.getElementById('avisoReserva').style.display = 'block';
+            window.open(link, '_blank');
+        });
+    </script>
+</body>
+</html>
